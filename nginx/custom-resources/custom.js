@@ -5,6 +5,18 @@ document.addEventListener("DOMContentLoaded", function () {
     themeTag.href = "/custom-resources/theme.css";
     document.head.appendChild(themeTag);
 
+    themeTag.onload = () => {
+        console.log("Theme loaded", {
+            sheet: themeTag.sheet,
+            rules: themeTag.sheet?.cssRules?.length,
+            disabled: themeTag.disabled
+        });
+    };
+
+    themeTag.onerror = (e) => {
+        console.error("Theme failed to load", e);
+    };
+
     // Find the word "Photography" in the title and wrap it in <span> tag with white color
     let titleEl = document.querySelector(".navbar-brand strong")
     titleEl.innerHTML = titleEl.innerHTML.replace(/(photography)/ig, "<span style='color: white'>$1</span>")
