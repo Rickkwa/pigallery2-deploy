@@ -89,7 +89,7 @@ if (( count > PREVIEW_LIMIT )); then
   else pager=(more); fi
   print_list "$count" | "${pager[@]}"
   print_list "$PREVIEW_LIMIT"
-  echo "..."
+  echo "... and $(( count - PREVIEW_LIMIT )) others"
 else
   print_list "$count"
 fi
