@@ -5,14 +5,13 @@ services:
     hostname: photos-old.rickykwan.ca  # used in server_name
     build:
       context: nginx/docker
-    container_name: nginx
+    container_name: nginx-old
     environment:
       TZ: America/Toronto
     volumes:
       - "./nginx/nginx.conf:/etc/nginx/nginx.conf"
       - "./nginx/custom-resources:/app/custom-resources"
       - "nginx-logs-shared:/app/logs"
-      - "./_userdata/ssl/:/app/ssl/:ro"
     networks:
       - default
       - traefik
@@ -27,7 +26,6 @@ services:
       traefik.http.services.photos-old.loadbalancer.server.port: "80"
     expose:
       - 80
-      - 443
     restart: unless-stopped
 
   pigallery2:
