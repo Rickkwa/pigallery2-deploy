@@ -22,7 +22,7 @@ services:
       traefik.http.routers.photos-old.rule: "Host(`photos-old.rickykwan.ca`)"
       traefik.http.routers.photos-old.entrypoints: "${TRAEFIK_HTTPS_ENTRYPOINT:-websecure}"
       traefik.http.routers.photos-old.tls: "true"
-      traefik.http.routers.photos-old.middlewares: "photos-cloudflare@docker"
+      traefik.http.routers.photos-old.middlewares: "photos-cloudflare@file"
       traefik.http.services.photos-old.loadbalancer.server.scheme: "http"
       traefik.http.services.photos-old.loadbalancer.server.port: "80"
     expose:
