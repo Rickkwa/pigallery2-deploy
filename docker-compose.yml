@@ -2,7 +2,7 @@ version: '3.9'
 services:
   nginx:
     image: localhost/nginx:latest
-    hostname: photos.rickykwan.ca  # used in server_name
+    hostname: photos-old.rickykwan.ca  # used in server_name
     build:
       context: nginx/docker
     container_name: nginx
@@ -13,10 +13,21 @@ services:
       - "./nginx/custom-resources:/app/custom-resources"
       - "nginx-logs-shared:/app/logs"
       - "./_userdata/ssl/:/app/ssl/:ro"
-    ports:
-      - 127.0.0.1:8080:8080
-      - 80:80
-      - 443:443
+    networks:
+      - default
+      - traefik
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${TRAEFIK_NETWORK:-traefik}"
+      traefik.http.routers.photos-old.rule: "Host(`photos-old.rickykwan.ca`)"
+      traefik.http.routers.photos-old.entrypoints: "${TRAEFIK_HTTPS_ENTRYPOINT:-websecure}"
+      traefik.http.routers.photos-old.tls: "true"
+      traefik.http.routers.photos-old.middlewares: "photos-cloudflare@file"
+      traefik.http.services.photos-old.loadbalancer.server.scheme: "http"
+      traefik.http.services.photos-old.loadbalancer.server.port: "80"
+    expose:
+      - 80
+      - 443
     restart: unless-stopped
 
   pigallery2:
@@ -34,6 +45,11 @@ services:
     expose:
       - "80"
     restart: unless-stopped
+
+networks:
+  traefik:
+    external: true
+    name: "${TRAEFIK_NETWORK:-traefik}"
 
 volumes:
   db-data:

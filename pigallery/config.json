@@ -4,7 +4,7 @@
         "//[publicUrl]": [
             "If you access the page form local network its good to know the public url for creating sharing link."
         ],
-        "publicUrl": "https://photos.rickykwan.ca",
+        "publicUrl": "https://photos-old.rickykwan.ca",
         "//[urlBase]": [
             "If you access the gallery under a sub url (like: http://mydomain.com/myGallery), set it here. If it is not working you might miss the '/' from the beginning of the url."
         ],
